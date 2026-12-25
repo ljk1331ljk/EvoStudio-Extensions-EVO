@@ -1,0 +1,439 @@
+{
+  "evostudioExtension": 1,
+  "id": "evo-mecanum",
+  "targets": [
+    "evo"
+  ],
+  "boards": [
+    "evo-x1e",
+    "evo-x1p"
+  ],
+  "info": {
+    "name": "Mecanum",
+    "about": "Four-wheel mecanum drive for the EVO X1E and X1P (the EvoMecanum class of the EVO library). Not on the EvoX1EV2 yet.",
+    "author": "EvoIDE",
+    "version": "1.0.0",
+    "colour": "#FF6B35"
+  },
+  "blocks": [
+    {
+      "id": "new_mecanum",
+      "shape": "stack",
+      "message": "setup mecanum %NAME front left %FL front right %FR rear left %RL rear right %RR",
+      "args": {
+        "NAME": {
+          "type": "object",
+          "class": "EvoMecanum",
+          "new": true
+        },
+        "FL": {
+          "type": "object",
+          "class": "EvoMotor"
+        },
+        "FR": {
+          "type": "object",
+          "class": "EvoMotor"
+        },
+        "RL": {
+          "type": "object",
+          "class": "EvoMotor"
+        },
+        "RR": {
+          "type": "object",
+          "class": "EvoMotor"
+        }
+      },
+      "python": "EvoMecanum({FL}, {FR}, {RL}, {RR})"
+    },
+    {
+      "id": "mec_move",
+      "shape": "stack",
+      "message": "%OBJ %FN x speed %XS y speed %YS turn speed %TS",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "FN": {
+          "type": "dropdown",
+          "options": [
+            [
+              "move",
+              "move"
+            ],
+            [
+              "move speed",
+              "moveSpeed"
+            ],
+            [
+              "move power",
+              "movePower"
+            ]
+          ]
+        },
+        "XS": {
+          "type": "number",
+          "default": 0
+        },
+        "YS": {
+          "type": "number",
+          "default": 500
+        },
+        "TS": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "python": "{OBJ}.{FN}({XS}, {YS}, {TS})\n"
+    },
+    {
+      "id": "mec_run_degrees",
+      "shape": "stack",
+      "message": "%OBJ run x speed %XS y speed %YS turn speed %TS for %DEGREES degrees stop %STOP",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "XS": {
+          "type": "number",
+          "default": 0
+        },
+        "YS": {
+          "type": "number",
+          "default": 500
+        },
+        "TS": {
+          "type": "number",
+          "default": 0
+        },
+        "DEGREES": {
+          "type": "number",
+          "default": 360
+        },
+        "STOP": {
+          "type": "dropdown",
+          "options": [
+            [
+              "brake",
+              "Stop.BRAKE"
+            ],
+            [
+              "coast",
+              "Stop.COAST"
+            ],
+            [
+              "hold",
+              "Stop.HOLD"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.moveDegrees({XS}, {YS}, {TS}, {DEGREES}, {STOP})\n"
+    },
+    {
+      "id": "mec_run_time",
+      "shape": "stack",
+      "message": "%OBJ run x speed %XS y speed %YS turn speed %TS for %TIME ms slowdown %SLOWDOWN ms stop %STOP",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "XS": {
+          "type": "number",
+          "default": 0
+        },
+        "YS": {
+          "type": "number",
+          "default": 500
+        },
+        "TS": {
+          "type": "number",
+          "default": 0
+        },
+        "TIME": {
+          "type": "number",
+          "default": 1000
+        },
+        "SLOWDOWN": {
+          "type": "number",
+          "default": 200
+        },
+        "STOP": {
+          "type": "dropdown",
+          "options": [
+            [
+              "brake",
+              "Stop.BRAKE"
+            ],
+            [
+              "coast",
+              "Stop.COAST"
+            ],
+            [
+              "hold",
+              "Stop.HOLD"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.moveTime({XS}, {YS}, {TS}, {TIME}, {SLOWDOWN}, {STOP})\n"
+    },
+    {
+      "id": "mec_stop",
+      "shape": "stack",
+      "message": "%OBJ stop %STOP",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "STOP": {
+          "type": "dropdown",
+          "options": [
+            [
+              "brake",
+              "Stop.BRAKE"
+            ],
+            [
+              "coast",
+              "Stop.COAST"
+            ],
+            [
+              "hold",
+              "Stop.HOLD"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.stop({STOP})\n"
+    },
+    {
+      "id": "mec_action",
+      "shape": "stack",
+      "message": "%OBJ %HOW",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "HOW": {
+          "type": "dropdown",
+          "options": [
+            [
+              "brake",
+              "brake"
+            ],
+            [
+              "coast",
+              "coast"
+            ],
+            [
+              "hold",
+              "hold"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.{HOW}()\n"
+    },
+    {
+      "id": "mec_reset_angle",
+      "shape": "stack",
+      "message": "%OBJ reset angle",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        }
+      },
+      "python": "{OBJ}.resetAngle()\n"
+    },
+    {
+      "id": "mec_busy",
+      "shape": "boolean",
+      "message": "%OBJ busy?",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        }
+      },
+      "python": "{OBJ}.isBusy()"
+    },
+    {
+      "id": "mec_set_speed",
+      "shape": "stack",
+      "message": "%OBJ set %WHICH speed %SPEED",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "WHICH": {
+          "type": "dropdown",
+          "options": [
+            [
+              "start",
+              "Start"
+            ],
+            [
+              "end",
+              "End"
+            ]
+          ]
+        },
+        "SPEED": {
+          "type": "number",
+          "default": 180
+        }
+      },
+      "python": "{OBJ}.set{WHICH}Speed({SPEED})\n"
+    },
+    {
+      "id": "mec_set_accel",
+      "shape": "stack",
+      "message": "%OBJ set %WHICH %VALUE",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "WHICH": {
+          "type": "dropdown",
+          "options": [
+            [
+              "acceleration",
+              "Acceleration"
+            ],
+            [
+              "deceleration",
+              "Deceleration"
+            ]
+          ]
+        },
+        "VALUE": {
+          "type": "number",
+          "default": 720
+        }
+      },
+      "python": "{OBJ}.set{WHICH}({VALUE})\n"
+    },
+    {
+      "id": "mec_get",
+      "shape": "reporter",
+      "message": "%OBJ %WHICH",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "WHICH": {
+          "type": "dropdown",
+          "options": [
+            [
+              "acceleration",
+              "Acceleration"
+            ],
+            [
+              "deceleration",
+              "Deceleration"
+            ],
+            [
+              "acceleration profile",
+              "AccelerationProfile"
+            ],
+            [
+              "sync PID",
+              "SyncPID"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.get{WHICH}()"
+    },
+    {
+      "id": "mec_set_profile",
+      "shape": "stack",
+      "message": "%OBJ set acceleration profile %PROFILE",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "PROFILE": {
+          "type": "dropdown",
+          "options": [
+            [
+              "trapezoid",
+              "ACCEL_TRAPEZOID"
+            ],
+            [
+              "s-curve",
+              "ACCEL_SCURVE"
+            ],
+            [
+              "none",
+              "ACCEL_NONE"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.setAccelerationProfile({PROFILE})\n"
+    },
+    {
+      "id": "mec_set_stop",
+      "shape": "stack",
+      "message": "%OBJ set stop behaviour to %HOW",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "HOW": {
+          "type": "dropdown",
+          "options": [
+            [
+              "brake",
+              "Stop.BRAKE"
+            ],
+            [
+              "coast",
+              "Stop.COAST"
+            ],
+            [
+              "hold",
+              "Stop.HOLD"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.setStopBehaviour({HOW})\n"
+    },
+    {
+      "id": "mec_set_pid",
+      "shape": "stack",
+      "message": "%OBJ set sync PID kp %KP ki %KI kd %KD",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoMecanum"
+        },
+        "KP": {
+          "type": "number",
+          "default": 4
+        },
+        "KI": {
+          "type": "number",
+          "default": 0
+        },
+        "KD": {
+          "type": "number",
+          "default": 0.15
+        }
+      },
+      "python": "{OBJ}.setSyncPID({KP}, {KI}, {KD})\n"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "evostudioExtension": 1,
+  "id": "evo-controller",
+  "targets": [
+    "evo"
+  ],
+  "info": {
+    "name": "Controller",
+    "about": "A Bluetooth game controller read by the EVO board (the EvoGameController class of the EVO library).",
+    "author": "EvoIDE",
+    "version": "1.0.0",
+    "colour": "#E63995"
+  },
+  "imports": [
+    "from EvoGameController import *"
+  ],
+  "setup": "def _new_game_controller():\n    controller = EvoGameController()\n    controller.begin()\n    return controller\n",
+  "blocks": [
+    {
+      "id": "new_gamepad",
+      "shape": "stack",
+      "message": "setup game controller %NAME",
+      "args": {
+        "NAME": {
+          "type": "object",
+          "class": "EvoGameController",
+          "new": true
+        }
+      },
+      "python": "_new_game_controller()"
+    },
+    {
+      "id": "pad_update",
+      "shape": "stack",
+      "message": "%OBJ update",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoGameController"
+        }
+      },
+      "python": "{OBJ}.update()\n"
+    },
+    {
+      "id": "pad_calibrate",
+      "shape": "stack",
+      "message": "%OBJ calibrate",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoGameController"
+        }
+      },
+      "python": "{OBJ}.calibrate()\n"
+    },
+    {
+      "id": "pad_connected",
+      "shape": "boolean",
+      "message": "%OBJ is connected?",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoGameController"
+        }
+      },
+      "python": "{OBJ}.isConnected()"
+    },
+    {
+      "id": "pad_axis",
+      "shape": "reporter",
+      "message": "%OBJ get %AXIS",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoGameController"
+        },
+        "AXIS": {
+          "type": "dropdown",
+          "options": [
+            [
+              "LX",
+              "LX"
+            ],
+            [
+              "LY",
+              "LY"
+            ],
+            [
+              "RX",
+              "RX"
+            ],
+            [
+              "RY",
+              "RY"
+            ],
+            [
+              "LT",
+              "LT"
+            ],
+            [
+              "RT",
+              "RT"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.get{AXIS}()"
+    },
+    {
+      "id": "pad_pressed",
+      "shape": "boolean",
+      "message": "%OBJ is %BUTTON pressed?",
+      "args": {
+        "OBJ": {
+          "type": "object",
+          "class": "EvoGameController"
+        },
+        "BUTTON": {
+          "type": "dropdown",
+          "options": [
+            [
+              "A",
+              "BTN_A"
+            ],
+            [
+              "B",
+              "BTN_B"
+            ],
+            [
+              "X",
+              "BTN_X"
+            ],
+            [
+              "Y",
+              "BTN_Y"
+            ],
+            [
+              "R1",
+              "BTN_R1"
+            ],
+            [
+              "R2",
+              "BTN_R2"
+            ],
+            [
+              "L1",
+              "BTN_L1"
+            ],
+            [
+              "L2",
+              "BTN_L2"
+            ],
+            [
+              "START",
+              "BTN_START"
+            ],
+            [
+              "SELECT",
+              "BTN_SELECT"
+            ],
+            [
+              "UP",
+              "BTN_UP"
+            ],
+            [
+              "DOWN",
+              "BTN_DOWN"
+            ],
+            [
+              "LEFT",
+              "BTN_LEFT"
+            ],
+            [
+              "RIGHT",
+              "BTN_RIGHT"
+            ]
+          ]
+        }
+      },
+      "python": "{OBJ}.isPressed({BUTTON})"
+    }
+  ]
+}

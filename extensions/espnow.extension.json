@@ -1,0 +1,103 @@
+{
+  "evostudioExtension": 1,
+  "id": "evo-espnow",
+  "targets": [
+    "evo"
+  ],
+  "info": {
+    "name": "ESP-NOW",
+    "about": "Radio messages between ESP32 boards. The radio switches on by itself, so the blocks work with or without \"ESP-NOW begin\".",
+    "author": "EvoIDE",
+    "version": "1.0.0",
+    "colour": "#4A90D9"
+  },
+  "imports": [
+    "import network",
+    "import espnow"
+  ],
+  "setup": "_espnow_wlan = network.WLAN(network.STA_IF)\n_espnow_wlan.active(True)\n_espnow = espnow.ESPNow()\n_espnow.active(True)\n_espnow_last = {'msg': '', 'sender': ''}\n\ndef _espnow_bytes(mac):\n    return bytes(int(b, 16) for b in mac.split(':'))\n\ndef _espnow_receive():\n    mac, raw = _espnow.recv()\n    _espnow_last['msg'] = raw.decode('utf-8') if raw else ''\n    _espnow_last['sender'] = ':'.join('%02x' % b for b in mac) if mac else ''\n",
+  "blocks": [
+    {
+      "id": "espnow_begin",
+      "shape": "stack",
+      "message": "ESP-NOW begin",
+      "args": {},
+      "python": "_espnow.active(True)\n"
+    },
+    {
+      "id": "espnow_peer",
+      "shape": "stack",
+      "message": "ESP-NOW add peer %MAC",
+      "args": {
+        "MAC": {
+          "type": "text",
+          "default": "AA:BB:CC:DD:EE:FF"
+        }
+      },
+      "python": "_espnow.add_peer(_espnow_bytes({MAC}))\n"
+    },
+    {
+      "id": "espnow_send",
+      "shape": "stack",
+      "message": "ESP-NOW send to %MAC message %MSG",
+      "args": {
+        "MAC": {
+          "type": "text",
+          "default": "AA:BB:CC:DD:EE:FF"
+        },
+        "MSG": {
+          "type": "text",
+          "default": "hello"
+        }
+      },
+      "python": "_espnow.send(_espnow_bytes({MAC}), {MSG})\n"
+    },
+    {
+      "id": "espnow_broadcast",
+      "shape": "stack",
+      "message": "ESP-NOW broadcast %MSG",
+      "args": {
+        "MSG": {
+          "type": "text",
+          "default": "hello"
+        }
+      },
+      "python": "_espnow.send(None, {MSG})\n"
+    },
+    {
+      "id": "espnow_any",
+      "shape": "boolean",
+      "message": "ESP-NOW has message?",
+      "args": {},
+      "python": "_espnow.any()"
+    },
+    {
+      "id": "espnow_recv",
+      "shape": "stack",
+      "message": "ESP-NOW receive message",
+      "args": {},
+      "python": "_espnow_receive()\n"
+    },
+    {
+      "id": "espnow_message",
+      "shape": "reporter",
+      "message": "ESP-NOW message",
+      "args": {},
+      "python": "_espnow_last['msg']"
+    },
+    {
+      "id": "espnow_sender",
+      "shape": "reporter",
+      "message": "ESP-NOW sender MAC",
+      "args": {},
+      "python": "_espnow_last['sender']"
+    },
+    {
+      "id": "espnow_mac",
+      "shape": "reporter",
+      "message": "ESP-NOW my MAC address",
+      "args": {},
+      "python": "':'.join('%02x' % b for b in _espnow_wlan.config('mac'))"
+    }
+  ]
+}
