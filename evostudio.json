@@ -10,7 +10,10 @@
       "name": "Controller",
       "about": "A Bluetooth game controller read by the EVO board (the EvoGameController class of the EVO library).",
       "version": "d2802c9c02af96dffb562a1a893ccdbff0c02ab3",
-      "size": 3741
+      "size": 3741,
+      "targets": [
+        "evo"
+      ]
     },
     {
       "path": "extensions/espnow.extension.json",
@@ -18,7 +21,10 @@
       "name": "ESP-NOW",
       "about": "Radio messages between ESP32 boards. The radio switches on by itself, so the blocks work with or without \"ESP-NOW begin\".",
       "version": "acb333462a4830e082b5e6c7c390939a1c72e8c1",
-      "size": 2811
+      "size": 2811,
+      "targets": [
+        "evo"
+      ]
     },
     {
       "path": "extensions/graph.extension.json",
@@ -26,7 +32,10 @@
       "name": "Graph",
       "about": "Plots the readings of the robot's sensors and motors over time in a Graph window, and any value your program sends with the graph block. Save the lines as a CSV file for a spreadsheet.",
       "version": "a0d6cfe87e62ff27dacdad28fc42eb3ae5ce2224",
-      "size": 1367
+      "size": 1367,
+      "targets": [
+        "evo"
+      ]
     },
     {
       "path": "extensions/mecanum.extension.json",
@@ -34,7 +43,14 @@
       "name": "Mecanum",
       "about": "Four-wheel mecanum drive for the EVO X1E and X1P (the EvoMecanum class of the EVO library). Not on the EvoX1EV2 yet.",
       "version": "11a782e960b3cbb4d564ae94117c8fa12d3f7942",
-      "size": 9365
+      "size": 9365,
+      "targets": [
+        "evo"
+      ],
+      "boards": [
+        "evo-x1e",
+        "evo-x1p"
+      ]
     }
   ]
 }
